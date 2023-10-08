@@ -1,0 +1,1 @@
+Currently njord have very limited functionality, but has some basic SQL operations. The ORM is currently only supported for SQLite, but once most functionality is in place, more database support will be added.
