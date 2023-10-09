@@ -22,18 +22,16 @@ struct Categories {
 And then we box our tables and push them to a tables vector:
 
 ```rust
-let posts_table = Box::new(Posts::default());
-let categories_table = Box::new(Categories::default());
+let posts_table = Box::<Posts>::default();
+let categories_table = Box::<Categories>::default();
 
-let mut tables: Vec<Box<dyn Table>> = Vec::new();
-tables.push(posts_table);
-tables.push(categories_table);
+let mut tables: Vec<Box<dyn Table>> = vec![table_a, table_b, table_c];
 ```
 
 Now we simply just initialize the database with the init() function by sending in the database connection and tables we created:
 
 ```rust
-sqlite::init(conn.unwrap(), tables);
+sqlite::init(conn, tables);
 ```
 
 Now we have two tables in our database `Posts` and `Categories`. Let's insert some data:
@@ -48,5 +46,5 @@ let table_row: Posts = Posts {
 Then we insert the row by passing in the connection again and a reference to the table_row:
 
 ```rust
-sqlite::insert(conn.unwrap(), &table_row);
+sqlite::insert(conn, &table_row);
 ```
