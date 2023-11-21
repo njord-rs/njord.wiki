@@ -79,10 +79,12 @@ sqlite::drop_table(conn, &Posts::default());
 
 Docs are coming soon...
 
-### Where
+### WHERE
 
-### Order by
+### ORDER BY
 
-### Group by
+### GROUP BY
 
-### Limit & offset
+### LIMIT
+
+### OFFSET
