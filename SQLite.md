@@ -1,14 +1,20 @@
 ## Setup connection
 
-First thing you need to do is to setup a connection:
+First thing you need to do is to setup a connection is:
 
 ```rust
 let conn = sqlite::open("my_database.db");
 ```
 
+We can also use a in-memory database:
+
+```rust
+let conn = sqlite::open_in_memory("my_database.db");
+```
+
 ## Define tables
 
-Then you need to define your tables that will be initialized:
+To define a table we use derive with the `Table` (provided by njord) and `Default` procedural macro. Then we create a simple struct with a given name. The name of the struct will be the table name in the database:
 
 ```rust
 #[derive(Table, Default)]
@@ -23,18 +29,22 @@ struct Categories {
 }
 ```
 
-And then we box our tables and push them to a tables vector:
+## Initialize database with tables
+
+First thing we need to do before we do any `insert`, `select` etc is to initialize the database with the defined tables. To initialize the database we need to box the struct and call `default()` and save it to a variable:
 
 ```rust
 let posts_table = Box::<Posts>::default();
 let categories_table = Box::<Categories>::default();
-
-let mut tables: Vec<Box<dyn Table>> = vec![table_a, table_b, table_c];
 ```
 
-## Initialize database with our tables
+Now we add them to a tables vector:
 
-Now we simply just initialize the database with the init() function by sending in the database connection and tables we created:
+```rust
+let mut tables: Vec<Box<dyn Table>> = vec![posts_table, categories_table];
+```
+
+Lastly, we call the `init()` function to setup the tables from the tables vector, such as:
 
 ```rust
 sqlite::init(conn, tables);
@@ -42,7 +52,7 @@ sqlite::init(conn, tables);
 
 ## Insert data to table
 
-Now we have two tables in our database `Posts` and `Categories`. Lets initialize our Posts struct:
+To insert data, we need to initialize our Posts struct that we created with values for each field:
 
 ```rust
 let table_row: Posts = Posts {
@@ -51,8 +61,28 @@ let table_row: Posts = Posts {
 };
 ```
 
-Then we insert the row by passing in the connection again and a reference to the table_row:
+We insert the row by passing a connection and a reference to the table_row:
 
 ```rust
 sqlite::insert(conn, &table_row);
 ```
+
+## Drop table
+
+To drop a table, it is a simple as:
+
+```rust
+sqlite::drop_table(conn, &Posts::default());
+```
+
+## Select
+
+Docs are coming soon...
+
+### Where
+
+### Order by
+
+### Group by
+
+### Limit & offset
