@@ -1,8 +1,12 @@
+## Setup connection
+
 First thing you need to do is to setup a connection:
 
 ```rust
 let conn = sqlite::open("my_database.db");
 ```
+
+## Define tables
 
 Then you need to define your tables that will be initialized:
 
@@ -28,13 +32,17 @@ let categories_table = Box::<Categories>::default();
 let mut tables: Vec<Box<dyn Table>> = vec![table_a, table_b, table_c];
 ```
 
+## Initialize database with our tables
+
 Now we simply just initialize the database with the init() function by sending in the database connection and tables we created:
 
 ```rust
 sqlite::init(conn, tables);
 ```
 
-Now we have two tables in our database `Posts` and `Categories`. Let's insert some data:
+## Insert data to table
+
+Now we have two tables in our database `Posts` and `Categories`. Lets initialize our Posts struct:
 
 ```rust
 let table_row: Posts = Posts {
